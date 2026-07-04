@@ -109,13 +109,17 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/auth', authRoutes);
 
 // Serve static assets in production
+// In your production block
 if (process.env.NODE_ENV === 'production') {
-  // Serve static files from React build
-  app.use(express.static(path.join(__dirname, 'client/build')));
+  // Define the path explicitly
+  const clientBuildPath = path.join(__dirname, 'client', 'build');
+  
+  // Serve static files
+  app.use(express.static(clientBuildPath));
 
-  // Handle React routing, return all requests to React app
+  // Handle React routing
   app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, 'client/build', 'index.html'));
+    res.sendFile(path.join(clientBuildPath, 'index.html'));
   });
 } else {
   // In development, just a simple response
